@@ -1,0 +1,2 @@
+/* Centred join box */
+.join{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 20px}.join p{color:var(--mute);max-width:56ch;margin:10px auto}.join a.mail{text-decoration:underline}

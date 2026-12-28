@@ -1,0 +1,59 @@
+/* Particle canvas sits behind the content */
+.hero {
+    position: relative;
+    overflow: hidden
+}
+
+.hero canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0
+}
+
+/* Text and photo side by side */
+.two {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 34px;
+    align-items: center
+}
+
+/* Main headline */
+h1 {
+    font-size: clamp(40px, 6vw, 56px);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    margin-bottom: 22px
+}
+
+/* Intro paragraph */
+.hero p {
+    color: var(--mute);
+    max-width: 56ch
+}
+
+/* Photo */
+.photo {
+    aspect-ratio: 4/3;
+    border-radius: 18px;
+    border: 1px solid var(--line)
+}
+
+/* Chip strip */
+/*.chips{overflow:hidden;border-bottom:1px solid var(--line);padding:12px 0;white-space:nowrap}
+/* Endless sideways scroll */
+/*.chips div{display:inline-flex;gap:12px;padding-right:12px;animation:slide 30s linear infinite}@keyframes slide{to{transform:translateX(-100%)}}
+/* Chip */
+/*.chips span{border:1px solid var(--line);border-radius:20px;padding:3px 14px;font-size:13px;background:var(--alt)}
+/* Coloured dot on each chip */
+/*.chips span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k);margin-right:8px}
+/* Phones: stack text and photo */
+@media(max-width:760px) {
+    .two {
+        grid-template-columns: 1fr
+    }
+}

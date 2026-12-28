@@ -1,0 +1,8 @@
+/* Two columns */
+.about{display:grid;grid-template-columns:1fr 1.35fr;gap:44px}.about h3{font-size:21px;max-width:15em}.about p+p{margin-top:14px;color:var(--mute);font-size:14px}
+/* Bottom line with the college link */
+.host{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-size:13px;color:var(--mute)}.host a{color:var(--ac);font-weight:700}
+/* Phones: one column */
+@media(max-width:760px){
+ .about{grid-template-columns:1fr}
+}

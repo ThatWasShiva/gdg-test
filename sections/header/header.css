@@ -1,0 +1,18 @@
+/* Bar stays at the top while scrolling */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+/* Four-colour line */
+header::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#4285f4 25%,#ea4335 0 50%,#fbbc04 0 75%,#34a853 0)}
+/* Bar layout */
+header .w{display:flex;align-items:center;gap:20px;min-height:62px;flex-wrap:wrap}
+/* Logo text */
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:500;font-size:19px}.logo small{font-size:13px}
+/* Logo icon */
+.logo svg{width:28px;height:18px}
+/* Menu and highlighted link */
+nav{display:flex;gap:22px;font-size:14px;font-weight:500;margin-right:auto}nav a[aria-current]{color:var(--ac);font-weight:700}
+/* Theme button */
+#theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;font-size:17px}
+/* Phones: menu moves to its own row */
+@media(max-width:760px){
+ .logo{margin-right:auto}header .btn{display:none}nav{order:3;width:100%;justify-content:space-between;gap:6px;padding-bottom:8px;margin:0}header .w{gap:10px;padding-top:8px}html{scroll-padding-top:100px}
+}

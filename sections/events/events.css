@@ -1,0 +1,6 @@
+/* Filter buttons */
+.filters{display:flex;justify-content:center;gap:10px;margin:-12px 0 26px}.filters button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+/* Bottom strip of an event card */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 18px;font-size:13px}
+/* "Coming soon" message */
+.empty{text-align:center;color:var(--mute)}

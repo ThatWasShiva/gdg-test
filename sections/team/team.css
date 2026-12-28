@@ -1,0 +1,231 @@
+/* Row titles */
+.label {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 30px 0 14px
+}
+
+/* Rows of people */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px
+}
+
+/* Person card */
+.person {
+    flex: 1 1 250px;
+    max-width: 320px;
+    text-align: center;
+    background: var(--alt);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px
+}
+
+/* Initials circle with rainbow ring */
+.av {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--alt), var(--alt)) padding-box, conic-gradient(#ea4335, #fbbc04, #34a853, #4285f4, #ea4335) border-box
+}
+
+/* Name and role */
+.person p {
+    font-size: 13px;
+    color: var(--mute)
+}
+
+.person h4 {
+    font-size: 16px;
+    font-weight: 500
+}
+
+/* Five team buttons */
+.teams {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px
+}
+
+/* Team button */
+.team {
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 22px 10px;
+    background: var(--bgc);
+    color: var(--fg);
+    text-align: center;
+    transition: transform .2s
+}
+
+/* Hover lift and open state */
+.team:hover {
+    transform: translateY(-3px)
+}
+
+.team[aria-expanded=true] {
+    border-color: var(--fg)
+}
+
+.team h4 {
+    font-size: 17px
+}
+
+/* Dark theme versions */
+[data-t=dark] .team {
+    background: var(--bgd);
+    color: #fff
+}
+
+[data-t=dark] .team[aria-expanded=true] {
+    border-color: #fff
+}
+
+/* Slide-open panel */
+#panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .5s ease
+}
+
+#panel.open {
+    grid-template-rows: 1fr
+}
+
+#panel>div {
+    overflow: hidden;
+    min-height: 0
+}
+
+/* Tree box */
+.tree {
+    margin-top: 20px;
+    border-radius: 18px;
+    background: var(--alt);
+    border: 1px solid var(--line);
+    padding: 28px 16px;
+    text-align: center
+}
+
+/* Team description */
+.tree>p {
+    color: var(--mute);
+    max-width: 56ch;
+    margin: 4px auto 22px;
+    font-size: 14px
+}
+
+/* Tree card with colour glow */
+.node {
+    width: 200px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 10px;
+    background: linear-gradient(160deg, var(--card) 35%, color-mix(in srgb, var(--k) 38%, var(--card)))
+}
+
+/* Circle inside tree cards */
+.node .av {
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(var(--k), var(--k)) border-box
+}
+
+/* Role text */
+.node p {
+    font-size: 12px;
+    color: var(--mute)
+}
+
+/* Line down from the lead */
+.stem {
+    width: 2px;
+    height: 28px;
+    background: var(--k);
+    margin: auto
+}
+
+/* Three member columns */
+.kids {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr)
+}
+
+/* Member slot */
+.kid {
+    position: relative;
+    padding: 26px 8px 0
+}
+
+/* Line across to the members */
+.kid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 2px solid var(--k)
+}
+
+.kid:first-child::before {
+    left: 50%
+}
+
+.kid:last-child::before {
+    right: 50%
+}
+
+/* Line down to each member */
+.kid::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -1px;
+    height: 26px;
+    border-left: 2px solid var(--k)
+}
+
+/* Phones: stack buttons and members */
+@media(max-width:760px) {
+    .teams {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .team:last-child {
+        grid-column: 1/-1
+    }
+
+    .kids {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        justify-items: center
+    }
+
+    .kid {
+        padding: 0
+    }
+
+    .kid::before,
+    .kid::after {
+        display: none
+    }
+}
+
+/* Image on each team button */
+.team img {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 10px;
+    object-fit: contain;
+    border-radius: 50%
+}

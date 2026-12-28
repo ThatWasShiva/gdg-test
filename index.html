@@ -1,0 +1,41 @@
+<!doctype html><html lang="en" data-t="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDG on Campus SJCEM 2026–27</title>
+<!-- Web fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Styles: shared first, then one per section -->
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="sections/header/header.css">
+<link rel="stylesheet" href="sections/hero/hero.css">
+<link rel="stylesheet" href="sections/about/about.css">
+<link rel="stylesheet" href="sections/team/team.css">
+<link rel="stylesheet" href="sections/events/events.css">
+<link rel="stylesheet" href="sections/impact/impact.css">
+<link rel="stylesheet" href="sections/join/join.css">
+<link rel="stylesheet" href="sections/footer/footer.css">
+</head><body>
+<!-- Empty slots, filled by each section script. Their order is the page order -->
+<div id="slot-header"></div>
+<main>
+<div id="slot-hero"></div>
+<div id="slot-about"></div>
+<div id="slot-team"></div>
+<div id="slot-events"></div>
+<div id="slot-impact"></div>
+<div id="slot-join"></div>
+</main>
+<div id="slot-footer"></div>
+
+<!-- Scripts: utils first, data before its section, fade last -->
+<script src="shared/utils.js"></script>
+<script src="sections/header/header.js"></script>
+<script src="sections/hero/hero.js"></script>
+<script src="sections/about/about.js"></script>
+<script src="sections/team/team.data.js"></script>
+<script src="sections/team/team.js"></script>
+<script src="sections/events/events.data.js"></script>
+<script src="sections/events/events.js"></script>
+<script src="sections/impact/impact.js"></script>
+<script src="sections/join/join.data.js"></script>
+<script src="sections/join/join.js"></script>
+<script src="sections/footer/footer.js"></script>
+<script src="shared/fade.js"></script>
+</body></html>

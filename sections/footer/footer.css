@@ -1,0 +1,2 @@
+/* Footer text, spread left and right */
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:28px;font-size:13px;color:var(--mute)}

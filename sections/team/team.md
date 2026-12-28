@@ -1,0 +1,15 @@
+# Team
+
+Owner: _to be assigned_
+
+## What it does
+Faculty, organizers and five teams with a click-to-open tree.
+
+## Files
+team.css, team.data.js, team.js, team.md
+
+## How to edit
+Names, leads and members: team.data.js. Layout: team.css. Behaviour: team.js.
+
+## Watch out
+Faculty, lead and member names are placeholders. Each tree is laid out for 3 members.
