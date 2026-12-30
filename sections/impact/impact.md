@@ -6,7 +6,7 @@ Owner: _to be assigned_
 Three highlight cards.
 
 ## Files
-impact.css, impact.js, impact.md
+impact.js, impact.md
 
 ## How to edit
 Text in impact.js.

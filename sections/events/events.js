@@ -9,7 +9,7 @@ const today=new Date().toLocaleDateString('en-CA'); // today as YYYY-MM-DD
 $('#evs').innerHTML=events.sort((a,b)=>b[0].localeCompare(a[0])).map(([d,n,v,desc,type,img])=>{
   const u=d>=today; // true if the event is upcoming
   // data-s is what the filter buttons check
-  return `<article class="card fade" data-s="${u?'up':'past'}"><img src="${img}" alt=""><div class="pad"><div class="meta"><span>${new Date(d+'T00:00').toLocaleDateString('en-IN',{dateStyle:'medium'})}, ${v}</span><span>${u?'Upcoming':'Past'}</span></div><h3>${n}</h3><p>${desc}</p></div><div class="foot">${type}<a class="btn${u?' p':''}" href="#join">${u?'Register':'View Recap'}</a></div></article>`;
+  return `<article class="card fade" data-s="${u?'up':'past'}"><img src="${img}" alt=""><div class="pad"><div class="meta"><span>${new Date(d+'T00:00').toLocaleDateString('en-IN',{dateStyle:'medium'})}, ${v}</span><span>${u?'Upcoming':'Past'}</span></div><h3>${n}</h3><p>${desc}</p></div><div class="foot">${type}${u?'<a class="btn p" href="#join">Register</a>':''}</div></article>`;
 }).join('');
 
 // Filter buttons: All, Upcoming, Past

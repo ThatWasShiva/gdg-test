@@ -46,5 +46,7 @@ section>*,footer>*{position:relative;z-index:1}
 }
 /* Reduced motion: turn animations off */
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .fade{opacity:1}}
+/* Printing: keep scroll-fade sections visible */
+@media print{.js .fade{opacity:1}}
 /* Row of buttons */
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 16px}

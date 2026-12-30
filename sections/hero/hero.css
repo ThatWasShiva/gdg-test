@@ -43,14 +43,6 @@ h1 {
     border: 1px solid var(--line)
 }
 
-/* Chip strip */
-/*.chips{overflow:hidden;border-bottom:1px solid var(--line);padding:12px 0;white-space:nowrap}
-/* Endless sideways scroll */
-/*.chips div{display:inline-flex;gap:12px;padding-right:12px;animation:slide 30s linear infinite}@keyframes slide{to{transform:translateX(-100%)}}
-/* Chip */
-/*.chips span{border:1px solid var(--line);border-radius:20px;padding:3px 14px;font-size:13px;background:var(--alt)}
-/* Coloured dot on each chip */
-/*.chips span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k);margin-right:8px}
 /* Phones: stack text and photo */
 @media(max-width:760px) {
     .two {

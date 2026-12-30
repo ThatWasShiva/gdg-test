@@ -23,10 +23,13 @@ function spy(){
 addEventListener('scroll',spy,{passive:true}); // run on every scroll
 spy(); // run once on load
 
-// Theme button: switch between light and dark
+// Theme button: switch between light and dark, saved in localStorage
+const setTheme=t=>{document.documentElement.dataset.t=t;$('#theme').textContent=t==='dark'?'☀':'☾'};
+let saved;try{saved=localStorage.getItem('theme')}catch{}
+setTheme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('#theme').onclick=()=>{
-  const d=document.documentElement.dataset.t!=='dark'; // true if switching to dark
-  document.documentElement.dataset.t=d?'dark':'light'; // CSS reads this value
-  $('#theme').textContent=d?'☀':'☾'; // swap the icon
+  const t=document.documentElement.dataset.t==='dark'?'light':'dark';
+  setTheme(t);
+  try{localStorage.setItem('theme',t)}catch{}
 };
 }

@@ -1,16 +1,9 @@
-// Hero: headline, photo, topic chips and particles
+// Hero: headline, photo and particles
 mount('hero', `
 <section id="home" class="hero"><canvas aria-hidden="true"></canvas><div class="w two fade"><div><h1>Learn. Build.<br>Connect. Grow.</h1><p>Student-led developer community at St. John College of Engineering and Management focused on technology, hands-on learning, real projects, and peer collaboration.</p><div class="acts"><a class="btn p" href="#events">Explore Events</a><a class="btn" href="#team">Meet the Team</a></div><div class="count"><b>420</b>Active Community Members</div></div><img class="photo" src="assets/images/hero.jpg" alt="Students working together on laptops"></div></section>
-<div class="chips" aria-hidden="true"></div>
 `);
 
 { // braces keep these names private to this file
-  // Topic chips: one coloured pill per topic, cycling through 4 colours
-  //const chip = ["Gemini AI", "Firebase", "Google Cloud", "Android & Kotlin", "Flutter", "TensorFlow", "Open Source & GSoC", "Web & Chrome"]
-  //.map((c, i) => `<span style="--k:${['#4285f4', '#fbbc04', '#34a853', '#ea4335'][i % 4]}">${c}</span>`).join('');
-  // Two copies side by side make the scrolling strip loop without a gap
-  //$('.chips').innerHTML = `<div>${chip}</div><div>${chip}</div>`;
-
   // ---- Background particles ----
   const cv = $('canvas'), x = cv.getContext('2d'); // canvas and its drawing tool
   const cols = ['#4285F4', '#EA4335', '#FBBC04', '#34A853']; // Google colours
@@ -23,8 +16,8 @@ mount('hero', `
     const r = Math.min(devicePixelRatio, 2); // keeps drawing sharp on phones
     cv.width = W * r; cv.height = H * r;
     x.setTransform(r, 0, 0, r, 0, 0);
-    // Particle count depends on viewport area, denser across the whole page
-    ps = Array.from({ length: Math.min(600, Math.max(220, W * H / 2000 | 0)) }, (_, i) => ({
+    // Particle count depends on viewport area, capped at 120 for phones and performance
+    ps = Array.from({ length: Math.min(120, W * H / 12000 | 0) }, (_, i) => ({
       x: Math.random() * W, y: Math.random() * H, // position
       vx: 0, vy: 0,                           // push from the pointer
       up: .1 + Math.random() * .25,              // upward drift speed
