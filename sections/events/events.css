@@ -1,5 +1,11 @@
-/* Filter buttons */
-.filters{display:flex;justify-content:center;gap:10px;margin:-12px 0 26px}.filters button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+/* Filter buttons with sliding highlight pill */
+.filters{position:relative;display:flex;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:-12px auto 26px}
+.filters .btn{position:relative;z-index:1;background:transparent;transition:color .2s ease}
+.filters button[aria-pressed=true]{color:var(--on);border-color:transparent}
+/* Sliding pill behind the selected filter */
+.events-pill{position:absolute;top:0;left:0;border-radius:30px;background:var(--ac);pointer-events:none;z-index:0;transition:transform .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1)}
+@media(max-width:760px){.filters{gap:4px}.filters .btn{padding:8px 12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.events-pill,.filters .btn{transition:none}}
 /* Bottom strip of an event card */
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 18px;font-size:13px}
 /* "Coming soon" message */

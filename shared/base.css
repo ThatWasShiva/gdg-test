@@ -1,52 +1,80 @@
 /* Light theme colours */
 :root{color-scheme:light;--bg:#fff;--alt:#f0f3fa;--card:#fff;--ink:#171b22;--mute:#4c5465;--line:#cfd6e4;--ac:#0b59c4;--on:#fff}
+
 /* Dark theme colours */
 :root[data-t=dark]{color-scheme:dark;--bg:#0f1218;--alt:#171b24;--card:#1b202b;--ink:#eef1f7;--mute:#aab2c3;--line:#2d3444;--ac:#a8c5ff;--on:#0a1f45}
+
 /* Reset spacing; smooth scrolling */
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:66px}
+
 /* Page background and body font */
 body{background:var(--bg);color:var(--ink);font:16px/1.65 "Red Hat Text",system-ui,sans-serif}
+
 /* Heading font */
 h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.2}
+
 /* Links, buttons and images */
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}img{display:block;width:100%;object-fit:cover}
+
 /* Outline for keyboard users */
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+
 /* Centred page width */
 .w{max-width:1000px;margin:auto;padding:0 22px}
+
 /* Button */
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:30px;padding:9px 22px;font-weight:700;font-size:14px;background:var(--card);color:var(--ac)}
+
 /* Filled (primary) button */
 .btn.p{background:var(--ac);border-color:var(--ac);color:var(--on)}
+
 /* Section spacing; .alt is the tinted background */
 section{position:relative;padding:72px 0;border-bottom:1px solid var(--line)}.alt{background:color-mix(in srgb,var(--alt) 65%,transparent)}
+
 /* Keep page content above the fixed background particles */
 section>*,footer>*{position:relative;z-index:1}
+
 /* Centred section headings */
 .head{text-align:center;margin-bottom:30px}.head h2,.join h2{font-size:clamp(28px,4vw,34px)}.head p{color:var(--mute)}
+
 /* Member count pill */
 .count{display:inline-block;border:1px solid var(--line);border-radius:12px;background:var(--alt);padding:6px 18px;font-size:14px;font-weight:700}.count b{color:var(--ac);font-size:20px;margin-right:6px}
+
 /* Card grids: 2 or 3 columns */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.three{grid-template-columns:repeat(3,1fr)}
+
 /* Card box */
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+
 /* Card padding and image shape */
 .card .pad{padding:18px;flex:1}.card img{aspect-ratio:16/9}
+
 /* Small line above a card title */
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ac);margin-bottom:8px}.meta span+span{background:var(--alt);border-radius:8px;padding:0 8px;color:var(--mute)}
+
 /* Card title and text */
 .card h3{font-size:18px;font-weight:500;margin-bottom:6px}.card p{font-size:14px;color:var(--mute)}
+
 /* Anything marked hidden stays hidden */
 [hidden]{display:none!important}
+
 /* Scroll fade: 1.2s in (half speed), .6s out */
 .js .fade{opacity:0;transition:opacity .6s ease}.js .fade.in{opacity:1;transition-duration:1.2s}
+
 /* Phones: one column */
 @media(max-width:760px){
  .grid,.three{grid-template-columns:1fr}section{padding:52px 0}
 }
+
 /* Reduced motion: turn animations off */
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .fade{opacity:1}}
+
 /* Printing: keep scroll-fade sections visible */
 @media print{.js .fade{opacity:1}}
+
 /* Row of buttons */
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 16px}
+
+/* Speed of the theme crossfade */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 1.2s; }

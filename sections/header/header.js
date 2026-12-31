@@ -23,13 +23,25 @@ function spy(){
 addEventListener('scroll',spy,{passive:true}); // run on every scroll
 spy(); // run once on load
 
-// Theme button: switch between light and dark, saved in localStorage
-const setTheme=t=>{document.documentElement.dataset.t=t;$('#theme').textContent=t==='dark'?'☀':'☾'};
-let saved;try{saved=localStorage.getItem('theme')}catch{}
-setTheme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-$('#theme').onclick=()=>{
+// Theme button: switch between light and dark
+$('#theme').onclick = () => {
+  const update = () => {
+    const d = document.documentElement.dataset.t !== 'dark'; // true if switching to dark
+    document.documentElement.dataset.t = d ? 'dark' : 'light';
+    $('#theme').textContent = d ? '☀' : '☾';
+  };
+  // Crossfade if the browser supports it, otherwise switch at once
+  document.startViewTransition ? document.startViewTransition(update) : update();
+};
+// Match the icon to the theme already applied by shared/theme.js
+setTheme(document.documentElement.dataset.t==='dark'?'dark':'light');
+themeBtn.onclick=()=>{
   const t=document.documentElement.dataset.t==='dark'?'light':'dark';
   setTheme(t);
-  try{localStorage.setItem('theme',t)}catch{}
+  try{localStorage.setItem('theme',t)}catch{} // safe when localStorage is blocked
+  // Restart the squash animation on every click
+  themeBtn.classList.remove('squash');
+  void themeBtn.offsetWidth;
+  themeBtn.classList.add('squash');
 };
 }
