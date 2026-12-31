@@ -4,6 +4,10 @@
 **Repository:** `gdg-sjcem/GDG_26-27-`
 
 ---
+## 2026-12-31 — Social Links (`ac61bbf`, Mayuresh-Dasure)
+
+- **Join section (`sections/join/join.data.js`):** Added the GitHub, LinkedIn and Instagram links.
+- **Pending:** Official GDG Chapter link is still empty.
 
 ## 2026-12-31 — Section Cleanup & Hash Navigation (`0379c8b`)
 
