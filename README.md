@@ -37,7 +37,6 @@ Built with plain **HTML, CSS, and JavaScript** — no frameworks, installs, or b
 │   ├── about/
 │   ├── team/
 │   ├── events/
-│   ├── impact/
 │   ├── join/
 │   └── footer/
 ├── assets/images/      # Site images and photos

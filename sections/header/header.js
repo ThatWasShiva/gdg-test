@@ -5,7 +5,7 @@ mount('header', `
 
 { // braces keep these names private to this file
 // Menu items. Each name must match a section id
-const pages=['home','about','team','events','impact','join'];
+const pages=['home','about','team','events','join'];
 // Build one link per page, with a capital first letter
 $('nav').innerHTML=pages.map(p=>`<a href="#${p}">${p[0].toUpperCase()+p.slice(1)}</a>`).join('');
 

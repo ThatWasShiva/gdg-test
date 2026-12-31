@@ -20,7 +20,6 @@ Open `index.html` in a browser.
 | about | `sections/about/` | _to be assigned_ |
 | team | `sections/team/` | _to be assigned_ |
 | events | `sections/events/` | _to be assigned_ |
-| impact | `sections/impact/` | _to be assigned_ |
 | join | `sections/join/` | _to be assigned_ |
 | footer | `sections/footer/` | _to be assigned_ |
 
@@ -31,4 +30,4 @@ Light and dark mode, particles on home, team tree on click, event filters, scrol
 - [ ] Real photos
 - [ ] Faculty, lead and member names
 - [ ] Social and chapter links
-- [ ] Verify member count, events and impact text
+- [ ] Verify member count and events
