@@ -137,23 +137,6 @@ footer>* {
     color: var(--mute)
 }
 
-/* Member count pill */
-.count {
-    display: inline-block;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--alt);
-    padding: 6px 18px;
-    font-size: 14px;
-    font-weight: 700
-}
-
-.count b {
-    color: var(--ac);
-    font-size: 20px;
-    margin-right: 6px
-}
-
 /* Card grids: 2 or 3 columns */
 .grid {
     display: grid;

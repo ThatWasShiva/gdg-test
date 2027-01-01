@@ -3,7 +3,7 @@
 Owner: _to be assigned_
 
 ## What it does
-Contact email, member count and social buttons.
+Contact email and social buttons.
 
 ## Files
 join.css, join.data.js, join.js, join.md

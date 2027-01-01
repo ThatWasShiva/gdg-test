@@ -30,4 +30,4 @@ Light and dark mode, particles on home, team tree on click, event filters, scrol
 - [ ] Real photos
 - [ ] Faculty, lead and member names
 - [ ] Social and chapter links
-- [ ] Verify member count and events
+- [ ] Verify events

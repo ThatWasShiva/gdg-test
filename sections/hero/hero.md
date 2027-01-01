@@ -3,7 +3,7 @@
 Owner: _to be assigned_
 
 ## What it does
-Home screen: headline, buttons, member count, photo, particles.
+Home screen: headline, buttons, particles.
 
 ## Files
 hero.css, hero.js, hero.md
@@ -12,4 +12,4 @@ hero.css, hero.js, hero.md
 Text: hero.js. Photo: `assets/images/hero.jpg`.
 
 ## Watch out
-Particle count and size are in `size()` and `draw()`. Confirm the member count of 420.
+Particle count and size are in `size()` and `draw()`.

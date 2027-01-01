@@ -1,6 +1,6 @@
 // Header: top bar, menu and theme button
 mount('header', `
-<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 28 18" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M11 3 3 9" stroke="#ea4335"/><path d="m3 9 8 6" stroke="#4285f4"/><path d="m17 3 8 6" stroke="#34a853"/><path d="m25 9-8 6" stroke="#fbbc04"/></svg>GDG <small>on Campus SJCEM</small></a><nav></nav><button id="theme" aria-label="Switch theme">☾</button><a class="btn p" href="https://gdg.community.dev/gdg-on-campus-st-john-college-of-engineering-and-management-autonomous-palghar-india/">Join Chapter</a></div></header>
+<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 28 18" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M11 3 3 9" stroke="#ea4335"/><path d="m3 9 8 6" stroke="#4285f4"/><path d="m17 3 8 6" stroke="#34a853"/><path d="m25 9-8 6" stroke="#fbbc04"/></svg>GDG <small>on Campus SJCEM</small></a><nav></nav><button id="theme" aria-label="Switch theme">☾</button><a class="btn p" href="#join">Join Chapter</a></div></header>
 `);
 
 { // braces keep these names private to this file
@@ -23,17 +23,21 @@ mount('header', `
   addEventListener('scroll', spy, { passive: true }); // run on every scroll
   spy(); // run once on load
 
-  // Theme button: switch, save and animate
-  const themeBtn = $('#theme');
-  const setTheme = t => {
-    document.documentElement.dataset.t = t;
-    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+  // Theme button: switch between light and dark
+  $('#theme').onclick = () => {
+    const update = () => {
+      const d = document.documentElement.dataset.t !== 'dark'; // true if switching to dark
+      document.documentElement.dataset.t = d ? 'dark' : 'light';
+      $('#theme').textContent = d ? '☀' : '☾';
+    };
+    // Crossfade if the browser supports it, otherwise switch at once
+    document.startViewTransition ? document.startViewTransition(update) : update();
   };
   // Match the icon to the theme already applied by shared/theme.js
-  setTheme(document.documentElement.dataset.t);
+  setTheme(document.documentElement.dataset.t === 'dark' ? 'dark' : 'light');
   themeBtn.onclick = () => {
     const t = document.documentElement.dataset.t === 'dark' ? 'light' : 'dark';
-    document.startViewTransition ? document.startViewTransition(() => setTheme(t)) : setTheme(t);
+    setTheme(t);
     try { localStorage.setItem('theme', t) } catch { } // safe when localStorage is blocked
     // Restart the squash animation on every click
     themeBtn.classList.remove('squash');

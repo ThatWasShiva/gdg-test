@@ -1,9 +1,14 @@
 // Team: people rows and cards that expand to reveal details
 const teamTerm = typeof term !== 'undefined' ? term : '2026-27';
 mount('team', `
-<div class="fade"><h3 class="label">Faculty Coordinators</h3><div class="row" id="fac"></div></div>
-<div class="fade"><h3 class="label">Student Organizers</h3><div class="row" id="orgs"></div></div>
-<div class="fade"><h3 class="label">Five Functional Teams</h3><div class="teams"></div></div></div></section>
+<section id="team">
+  <div class="w">
+    <div class="head fade"><h2>2026–27 Organizing Team</h2><p>Three organizers, five functional teams.</p></div>
+    <div class="fade"><h3 class="label">Faculty Coordinators</h3><div class="row" id="fac"></div></div>
+    <div class="fade"><h3 class="label">Student Organizers</h3><div class="row" id="orgs"></div></div>
+    <div class="fade"><h3 class="label">Five Functional Teams</h3><div class="teams"></div></div>
+  </div>
+</section>
 `);
 
 { // braces keep these names private to this file
