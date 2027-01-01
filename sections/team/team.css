@@ -240,3 +240,48 @@
 ::view-transition-new(*) {
     animation-duration: 1s;
 }
+
+/* Phones: compact rows instead of tall cards */
+@media(max-width:760px) {
+    .body {
+        padding: 0 8px 8px
+    }
+
+    .tree {
+        padding: 16px 10px
+    }
+
+    .tree>p {
+        margin-bottom: 12px
+    }
+
+    .stem {
+        height: 14px
+    }
+
+    .kids {
+        gap: 8px;
+        justify-items: stretch
+    }
+
+    /* Circle on the left, name and role on the right */
+    .node {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 12px;
+        align-items: center;
+        width: 100%;
+        max-width: none;
+        padding: 10px 12px;
+        text-align: left;
+        overflow-wrap: anywhere
+    }
+
+    .node .av {
+        grid-row: span 2;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        font-size: 14px
+    }
+}
