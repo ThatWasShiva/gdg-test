@@ -1,6 +1,6 @@
 // Header: top bar, menu and theme button
 mount('header', `
-<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 28 18" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M11 3 3 9" stroke="#ea4335"/><path d="m3 9 8 6" stroke="#4285f4"/><path d="m17 3 8 6" stroke="#34a853"/><path d="m25 9-8 6" stroke="#fbbc04"/></svg>GDG <small>on Campus SJCEM</small></a><nav></nav><button id="theme" aria-label="Switch theme">☾</button><a class="btn p" href="#join">Join Chapter</a></div></header>
+<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 28 18" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M11 3 3 9" stroke="#ea4335"/><path d="m3 9 8 6" stroke="#4285f4"/><path d="m17 3 8 6" stroke="#34a853"/><path d="m25 9-8 6" stroke="#fbbc04"/></svg>GDG <small>on Campus SJCEM</small></a><nav></nav><button id="theme" aria-label="Switch theme">☾</button><a class="btn p" href="https://gdg.community.dev/gdg-on-campus-st-john-college-of-engineering-and-management-autonomous-palghar-india/">Join Chapter</a></div></header>
 `);
 
 { // braces keep these names private to this file
