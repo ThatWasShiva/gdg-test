@@ -1,6 +1,7 @@
 /* Row titles */
 .label {
-    font-size: 17px;
+    padding: 10px;
+    font-size: 20px;
     font-weight: 500;
     margin: 30px 0 14px
 }
@@ -26,15 +27,30 @@
 
 /* Initials circle with rainbow ring */
 .av {
-    width: 66px;
-    height: 66px;
-    margin: 0 auto 10px;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 15px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 34px;
     border: 2px solid transparent;
-    background: linear-gradient(var(--alt), var(--alt)) padding-box, conic-gradient(#ea4335, #fbbc04, #34a853, #4285f4, #ea4335) border-box
+    background:
+        linear-gradient(#000, #000) padding-box,
+        conic-gradient(#ea4335, #fbbc04, #34a853, #4285f4, #ea4335) border-box;
+
+    overflow: hidden
+    
+}
+
+.av img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    border-radius: 50%
 }
 
 /* Name and role */
