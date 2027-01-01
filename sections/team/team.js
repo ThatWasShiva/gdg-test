@@ -1,6 +1,6 @@
 // Team: people rows and cards that expand to reveal details
+const teamTerm = typeof term !== 'undefined' ? term : '2026-27';
 mount('team', `
-<section id="team"><div class="w"><div class="head fade"><h2>2026–27 Organizing Team</h2><p>Three organizers, five functional teams.</p></div>
 <div class="fade"><h3 class="label">Faculty Coordinators</h3><div class="row" id="fac"></div></div>
 <div class="fade"><h3 class="label">Student Organizers</h3><div class="row" id="orgs"></div></div>
 <div class="fade"><h3 class="label">Five Functional Teams</h3><div class="teams"></div></div></div></section>
@@ -8,24 +8,39 @@ mount('team', `
 
 { // braces keep these names private to this file
   // First letters of the first two words, shown inside the circles
-  const initials = n => n.split(' ').map(w => w[0]).slice(0, 2).join('');
-  // Circle, name and role of one person
-  const face = (n, r) => `<div class="av">${initials(n)}</div><h4>${n}</h4><p>${r}</p>`;
+  const initials = n => n.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  // Name -> file slug (e.g. "Rajan Sonawane" -> "rajan-sonawane")
+  const slug = n => n.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // Circle, name and role of one person. Shows image when provided, otherwise initials.
+  // If the image fails to load, it falls back to initials.
+  const face = (n, r, img) => `<div class="av">${img ? `<img src="${img}" alt="${n}" data-fallback="${initials(n)}">` : initials(n)}</div><h4>${n}</h4><p>${r}</p>`;
   // Card inside a tree
   const node = (n, r) => `<div class="node">${face(n, r)}</div>`;
   // Row of connected cards under a line
   const branch = (list, role) => `<div class="stem"></div><div class="kids">${list.map(m => `<div class="kid">${node(m, role)}</div>`).join('')}</div>`;
+  // Swap broken/missing images to initials (no inline handlers, CSP-safe)
+  const bindImageFallbacks = root => $$('.av img[data-fallback]', root).forEach(img => img.addEventListener('error', () => {
+    img.parentElement.textContent = img.dataset.fallback;
+  }, { once: true }));
 
-  // Faculty cards don't open
-  $('#fac').innerHTML = faculty.map(n => `<div class="person">${face(n, 'Faculty Coordinator, SJCEM')}</div>`).join('');
-
-  // Organizer cards: a clickable top, and a hidden body inside the same box
-  $('#orgs').innerHTML = organizers.map((n, i) => {
-    const info = organizerInfo[n]; // from team.data.js
-    return `<div class="person box" style="view-transition-name:org${i}">
-      <button class="top" aria-expanded="false">${face(n, 'Organizer, 2026–27')}</button>
-      <div class="body" hidden><div class="tree" style="--k:${info.color}"><p>${info.about}</p>${branch(info.items, 'Looks after')}</div></div></div>`;
+  // Faculty cards don't open (image from assets/images/faculty/<name-slug>.jpeg; falls back to initials)
+  $('#fac').innerHTML = faculty.map(p => {
+    const o = typeof p === 'string' ? { name: p, role: 'Faculty Coordinator, SJCEM' } : p;
+    const img = o.image || `assets/images/faculty/${slug(o.name)}.jpeg`;
+    return `<div class="person">${face(o.name, o.role || 'Faculty Coordinator, SJCEM', img)}</div>`;
   }).join('');
+
+  // Organizer cards (no popup)
+  // Single source of truth: organizers entries in team.data.js
+  const organizerList = organizers.map(o => typeof o === 'string'
+    ? { name: o, role: (typeof organizerRole !== 'undefined' ? organizerRole : 'Organizer') }
+    : o);
+  $('#orgs').innerHTML = organizerList.map((o) => {
+    const img = o.image || `assets/images/organizers/${slug(o.name)}.jpeg`;
+    return `<div class="person">${face(o.name, o.role || (typeof organizerRole !== 'undefined' ? organizerRole : 'Organizer'), img)}</div>`;
+  }).join('');
+
+  bindImageFallbacks(document.getElementById('team'));
 
   // Team cards: same idea
   $('.teams').innerHTML = teams.map((t, i) => `<div class="team box" style="--bgc:${t.bg};--fg:${t.fg};--bgd:${t.bgd};view-transition-name:team${i}">

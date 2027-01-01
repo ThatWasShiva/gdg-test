@@ -1,7 +1,21 @@
 // Edit team content here
-// Names shown in the two rows
-const faculty = ["Faculty Coordinator 1", "Faculty Coordinator 2"];
-const organizers = ["Rajan Sonawane", "Sahas Santosh Bochare", "Rutuja Gharat"];
+const term = "2026-27";
+// Reusable role builder + shared role constants (change term once for the whole team)
+const role = title => `${title}, ${term}`;
+const organizerRole = role("Organizer");
+const leadOrganizerRole = role("Lead Organizer");
+
+// Faculty coordinators (image auto-resolved from assets/images/faculty/<name-slug>.jpeg)
+const faculty = ["Tanvi Patil", "Aishwarya Churi"];
+
+// Organizers: single source of truth (name + role + details shown on click)
+// Image auto-resolves from assets/images/organizers/<name-slug>.jpeg; set `image` to override.
+const organizers = [
+    { name: "Rajan Sonawane", role: organizerRole, color: "#4285f4", about: "Chapter direction, technical partnerships and cross-team execution.", items: ["Area 1", "Area 2"] },
+    { name: "Sahas Bochare", role: leadOrganizerRole, image: "assets/images/organizers/sahas-bochare.jpeg", color: "#ea4335", about: "Community strategy, Google Developer program alignment and flagship events.", items: ["Area 1", "Area 2"] },
+    { name: "Rutuja Gharat", role: organizerRole, color: "#34a853", about: "Team operations, student outreach and developer engagement.", items: ["Area 1", "Area 2"] }
+];
+
 // name, role, about, line colour, light bg, light text, dark bg, lead, members (edit the last two per team)
 const teams = [
     ["CodeCraft", "Technical & Learning", "AI/Gemini, web engineering, Google technologies, workshops and mentoring.", "#4285f4", "#d9e4ff", "#08306b", "#06488f", "CodeCraft Lead", ["Member 1", "Member 2", "Member 3", "Member 4"]],
@@ -11,10 +25,3 @@ const teams = [
     ["DevLog", "Content & Documentation", "Announcements, reports, write-ups and records.", "#7b61ff", "#e6deff", "#2d0e8a", "#4a18c9", "DevLog Lead", ["Member 1", "Member 2", "Member 3", "Member 4"]]
     // Turns each row above into an object with named fields
 ].map(([name, role, about, k, bg, fg, bgd, lead, members]) => ({ name, role, about, k, bg, fg, bgd, lead, members }));
-
-// Details shown when an organizer is clicked. Names must match the organizers list exactly
-const organizerInfo = {
-    "Rajan Sonawane": { color: "#4285f4", about: "Chapter direction, technical partnerships and cross-team execution.", items: ["Area 1", "Area 2"] },
-    "Sahas Santosh Bochare": { color: "#ea4335", about: "Community strategy, Google Developer program alignment and flagship events.", items: ["Area 1", "Area 2"] },
-    "Rutuja Gharat": { color: "#34a853", about: "Team operations, student outreach and developer engagement.", items: ["Area 1", "Area 2"] }
-};
