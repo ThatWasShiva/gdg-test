@@ -11,3 +11,10 @@ const teams = [
     ["DevLog", "Content & Documentation", "Announcements, reports, write-ups and records.", "#7b61ff", "#e6deff", "#2d0e8a", "#4a18c9", "DevLog Lead", ["Member 1", "Member 2", "Member 3", "Member 4"]]
     // Turns each row above into an object with named fields
 ].map(([name, role, about, k, bg, fg, bgd, lead, members]) => ({ name, role, about, k, bg, fg, bgd, lead, members }));
+
+// Details shown when an organizer is clicked. Names must match the organizers list exactly
+const organizerInfo = {
+    "Rajan Sonawane": { color: "#4285f4", about: "Chapter direction, technical partnerships and cross-team execution.", items: ["Area 1", "Area 2"] },
+    "Sahas Santosh Bochare": { color: "#ea4335", about: "Community strategy, Google Developer program alignment and flagship events.", items: ["Area 1", "Area 2"] },
+    "Rutuja Gharat": { color: "#34a853", about: "Team operations, student outreach and developer engagement.", items: ["Area 1", "Area 2"] }
+};

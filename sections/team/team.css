@@ -48,66 +48,76 @@
     font-weight: 500
 }
 
-/* Five team buttons */
+/* Team boxes sit in a wrapping row */
 .teams {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: 10px
 }
 
-/* Team button */
 .team {
+    flex: 1 1 150px;
     border: 2px solid transparent;
     border-radius: 14px;
-    padding: 22px 10px;
     background: var(--bgc);
     color: var(--fg);
     text-align: center;
     transition: transform .2s
 }
 
-/* Hover lift and open state */
-.team:hover {
+.team:not(.open):hover {
     transform: translateY(-3px)
-}
-
-.team[aria-expanded=true] {
-    border-color: var(--fg)
 }
 
 .team h4 {
     font-size: 17px
 }
 
-/* Dark theme versions */
 [data-t=dark] .team {
     background: var(--bgd);
     color: #fff
 }
 
-[data-t=dark] .team[aria-expanded=true] {
+/* Clickable top of a box */
+.top {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: none;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer
+}
+
+.row .box {
+    padding: 0;
+    align-self: flex-start
+}
+
+/* Opened box: full width, first in its row */
+.box.open {
+    flex-basis: 100%;
+    max-width: 100%;
+    order: -1
+}
+
+.team.open {
+    border-color: var(--fg)
+}
+
+[data-t=dark] .team.open {
     border-color: #fff
 }
 
-/* Slide-open panel */
-#panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows .5s ease
-}
-
-#panel.open {
-    grid-template-rows: 1fr
-}
-
-#panel>div {
-    overflow: hidden;
-    min-height: 0
+/* Space around the revealed tree */
+.body {
+    padding: 0 10px 10px
 }
 
 /* Tree box */
 .tree {
-    margin-top: 20px;
+    color: var(--ink);
     border-radius: 18px;
     background: var(--alt);
     border: 1px solid var(--line);
@@ -197,16 +207,8 @@
     border-left: 2px solid var(--k)
 }
 
-/* Phones: stack buttons and members */
+/* Phones: stack members */
 @media(max-width:760px) {
-    .teams {
-        grid-template-columns: 1fr 1fr
-    }
-
-    .team:last-child {
-        grid-column: 1/-1
-    }
-
     .kids {
         grid-auto-flow: row;
         gap: 12px;
@@ -230,4 +232,56 @@
     margin: 0 auto 10px;
     object-fit: contain;
     border-radius: 50%
+}
+
+/* Speed of the card expand animation */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: 1s;
+}
+
+/* Phones: compact rows instead of tall cards */
+@media(max-width:760px) {
+    .body {
+        padding: 0 8px 8px
+    }
+
+    .tree {
+        padding: 16px 10px
+    }
+
+    .tree>p {
+        margin-bottom: 12px
+    }
+
+    .stem {
+        height: 14px
+    }
+
+    .kids {
+        gap: 8px;
+        justify-items: stretch
+    }
+
+    /* Circle on the left, name and role on the right */
+    .node {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 12px;
+        align-items: center;
+        width: 100%;
+        max-width: none;
+        padding: 10px 12px;
+        text-align: left;
+        overflow-wrap: anywhere
+    }
+
+    .node .av {
+        grid-row: span 2;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        font-size: 14px
+    }
 }
