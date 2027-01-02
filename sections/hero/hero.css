@@ -36,16 +36,32 @@ h1 {
     max-width: 56ch
 }
 
-/* Photo */
-.photo {
-    aspect-ratio: 4/3;
-    border-radius: 18px;
-    border: 1px solid var(--line)
+/* Chapter logo card on the right of the hero */
+.hero-logo {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    width: 100%;
+    max-width: 320px;
+    justify-self: center;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .22)
 }
 
-/* Phones: stack text and photo */
+.hero-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px
+}
+
+/* Phones: stack text and logo */
 @media(max-width:760px) {
     .two {
         grid-template-columns: 1fr
+    }
+
+    .hero-logo {
+        max-width: 240px
     }
 }
