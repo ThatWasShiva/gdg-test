@@ -157,7 +157,7 @@
 /* Tree card with colour glow: compact row with circle on the left */
 .node {
     display: grid;
-    grid-template-columns: 46px 1fr;
+    grid-template-columns: 64px 1fr;
     column-gap: 12px;
     align-items: center;
     width: 240px;
@@ -171,13 +171,13 @@
     background: linear-gradient(160deg, var(--card) 35%, color-mix(in srgb, var(--k) 38%, var(--card)))
 }
 
-/* Circle inside tree cards */
+/* Circle inside tree cards (big enough for a member photo) */
 .node .av {
     grid-row: span 2;
-    width: 46px;
-    height: 46px;
+    width: 64px;
+    height: 64px;
     margin: 0;
-    font-size: 16px;
+    font-size: 20px;
     background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(var(--k), var(--k)) border-box
 }
 
@@ -318,7 +318,7 @@
     /* Circle on the left, name and role on the right */
     .node {
         display: grid;
-        grid-template-columns: 44px 1fr;
+        grid-template-columns: 52px 1fr;
         column-gap: 12px;
         align-items: center;
         width: 100%;
@@ -330,9 +330,9 @@
 
     .node .av {
         grid-row: span 2;
-        width: 44px;
-        height: 44px;
+        width: 52px;
+        height: 52px;
         margin: 0;
-        font-size: 14px
+        font-size: 16px
     }
 }

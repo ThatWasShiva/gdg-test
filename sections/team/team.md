@@ -10,6 +10,7 @@ team.css, team.data.js, team.js, team.md
 
 ## How to edit
 Names, leads and members: team.data.js. Layout: team.css. Behaviour: team.js.
+For a lead/member photo use `{ name: "Full Name", image: "assets/images/members/full-name.jpeg" }` (or `{ name }` only to auto-load `assets/images/members/<name-slug>.jpeg`); missing images fall back to initials.
 
 ## Watch out
 Faculty, lead and member names are placeholders. Each tree is laid out for 3 members.
