@@ -68,7 +68,9 @@ mount('team', `
       });
       if (opening) box.scrollIntoView({ block: 'start' });
     };
-    // Animate the boxes moving, if the browser can
-    !calm && document.startViewTransition ? document.startViewTransition(update) : update();
+    // Animate the boxes moving on desktop only. On phones the view-transition
+    // snapshots overlap neighbouring cards and ghost while the page scrolls.
+    const animate = !calm && !matchMedia('(max-width:760px)').matches && document.startViewTransition;
+    animate ? document.startViewTransition(update) : update();
   });
 }
