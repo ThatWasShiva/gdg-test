@@ -138,34 +138,52 @@
     border-radius: 18px;
     background: var(--alt);
     border: 1px solid var(--line);
-    padding: 28px 16px;
+    padding: 16px 14px;
     text-align: center
+}
+
+.tree>h3 {
+    font-size: 20px
 }
 
 /* Team description */
 .tree>p {
     color: var(--mute);
     max-width: 56ch;
-    margin: 4px auto 22px;
-    font-size: 14px
+    margin: 2px auto 12px;
+    font-size: 13px
 }
 
-/* Tree card with colour glow */
+/* Tree card with colour glow: compact row with circle on the left */
 .node {
-    width: 200px;
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    column-gap: 12px;
+    align-items: center;
+    width: 240px;
     max-width: 100%;
     margin: auto;
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 22px 10px;
+    padding: 8px 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
     background: linear-gradient(160deg, var(--card) 35%, color-mix(in srgb, var(--k) 38%, var(--card)))
 }
 
 /* Circle inside tree cards */
 .node .av {
-    width: 84px;
-    height: 84px;
+    grid-row: span 2;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    font-size: 16px;
     background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(var(--k), var(--k)) border-box
+}
+
+.node h4 {
+    font-size: 15px;
+    font-weight: 500
 }
 
 /* Role text */
@@ -177,7 +195,7 @@
 /* Line down from the lead */
 .stem {
     width: 2px;
-    height: 28px;
+    height: 16px;
     background: var(--k);
     margin: auto
 }
@@ -186,13 +204,14 @@
 .kids {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 1fr
+    grid-auto-columns: 1fr;
+    gap: 8px
 }
 
 /* Member slot */
 .kid {
     position: relative;
-    padding: 26px 8px 0
+    padding: 18px 6px 0
 }
 
 /* Line across to the members */
@@ -220,7 +239,7 @@
     top: 0;
     left: 50%;
     margin-left: -1px;
-    height: 26px;
+    height: 18px;
     border-left: 2px solid var(--k)
 }
 
@@ -249,6 +268,21 @@
     margin: 0 auto 10px;
     object-fit: contain;
     border-radius: 50%
+}
+
+/* Opened team: compact header so the whole tree fits on screen */
+.team.open .top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px
+}
+
+.team.open .top img {
+    width: 38px;
+    height: 38px;
+    margin: 0
 }
 
 /* Speed of the card expand animation */
