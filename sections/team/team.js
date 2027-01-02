@@ -19,8 +19,14 @@ mount('team', `
   // Circle, name and role of one person. Shows image when provided, otherwise initials.
   // If the image fails to load, it falls back to initials.
   const face = (n, r, img) => `<div class="av">${img ? `<img src="${img}" alt="${n}" data-fallback="${initials(n)}">` : initials(n)}</div><h4>${n}</h4><p>${r}</p>`;
-  // Card inside a tree
-  const node = (n, r) => `<div class="node">${face(n, r)}</div>`;
+  // Card inside a tree. A lead/member can be a name string or { name, image }.
+  // Objects without an image auto-load assets/images/members/<name-slug>.jpeg;
+  // strings only show initials (keeps placeholder names from firing 404s).
+  const node = (p, r) => {
+    const o = typeof p === 'string' ? { name: p } : p;
+    const img = o.image || (typeof p === 'string' ? '' : `assets/images/members/${slug(o.name)}.jpeg`);
+    return `<div class="node">${face(o.name, r, img)}</div>`;
+  };
   // Row of connected cards under a line
   const branch = (list, role) => `<div class="stem"></div><div class="kids">${list.map(m => `<div class="kid">${node(m, role)}</div>`).join('')}</div>`;
   // Swap broken/missing images to initials (no inline handlers, CSP-safe)
@@ -45,12 +51,13 @@ mount('team', `
     return `<div class="person">${face(o.name, o.role || (typeof organizerRole !== 'undefined' ? organizerRole : 'Organizer'), img)}</div>`;
   }).join('');
 
-  bindImageFallbacks(document.getElementById('team'));
-
   // Team cards: same idea
   $('.teams').innerHTML = teams.map((t, i) => `<div class="team box" style="--bgc:${t.bg};--fg:${t.fg};--bgd:${t.bgd};view-transition-name:team${i}">
       <button class="top" aria-expanded="false"><img src="assets/images/team-${t.name.toLowerCase()}.jpeg" alt=""><h4>${t.name}</h4></button>
       <div class="body" hidden><div class="tree" style="--k:${t.k}"><h3>${t.role}</h3><p>${t.about}</p>${node(t.lead, 'Team Lead')}${branch(t.members, 'Member')}</div></div></div>`).join('');
+
+  // Attach fallbacks after both people rows and team trees exist
+  bindImageFallbacks(document.getElementById('team'));
 
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; // no animation if set
 
@@ -66,9 +73,22 @@ mount('team', `
         other.querySelector('.top').setAttribute('aria-expanded', show);
         other.querySelector('.body').hidden = !show;
       });
-      if (opening) box.scrollIntoView({ block: 'start' });
+      if (opening) {
+        if (matchMedia('(max-width:760px)').matches) {
+          box.scrollIntoView({ block: 'start' });
+        } else {
+          // Keep the row of team buttons in view: only nudge the page if the
+          // opened details start low in the viewport, instead of jumping the
+          // card to the very top every time another team is clicked.
+          const rect = box.getBoundingClientRect();
+          const target = innerHeight * .55;
+          if (rect.top > target) scrollBy(0, rect.top - target);
+        }
+      }
     };
-    // Animate the boxes moving, if the browser can
-    !calm && document.startViewTransition ? document.startViewTransition(update) : update();
+    // Animate the boxes moving on desktop only. On phones the view-transition
+    // snapshots overlap neighbouring cards and ghost while the page scrolls.
+    const animate = !calm && !matchMedia('(max-width:760px)').matches && document.startViewTransition;
+    animate ? document.startViewTransition(update) : update();
   });
 }

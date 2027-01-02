@@ -16,7 +16,10 @@ const organizers = [
     { name: "Rutuja Gharat", role: organizerRole, color: "#34a853", about: "Team operations, student outreach and developer engagement.", items: ["Area 1", "Area 2"] }
 ];
 
-// name, role, about, line colour, light bg, light text, dark bg, lead, members (edit the last two per team)
+// name, role, about, line colour, light bg, light text, dark bg, lead, members
+// lead/members: a name string (initials) or { name, image } to show a photo
+// e.g. { name: "Full Name", image: "assets/images/members/full-name.jpeg" }
+// Leave image out of an object to auto-load assets/images/members/<name-slug>.jpeg
 const teams = [
     ["CodeCraft", "Technical & Learning", "AI/Gemini, web engineering, Google technologies, workshops and mentoring.", "#4285f4", "#d9e4ff", "#08306b", "#06488f", "CodeCraft Lead", ["Member 1", "Member 2", "Member 3", "Member 4"]],
     ["DevPulse", "Community, PR & Outreach", "Student outreach, campus communication and promotions.", "#ea4335", "#ffdad5", "#7a0c05", "#8c0a0a", "DevPulse Lead", ["Member 1", "Member 2", "Member 3", "Member 4"]],
