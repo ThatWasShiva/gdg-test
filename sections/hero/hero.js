@@ -1,6 +1,6 @@
 // Hero: headline, photo and particles
 mount('hero', `
-<section id="home" class="hero"><canvas aria-hidden="true"></canvas><div class="w two fade"><div><h1>Learn. Build.<br>Connect. Grow.</h1><p>Student-led developer community at St. John College of Engineering and Management focused on technology, hands-on learning, real projects, and peer collaboration.</p><div class="acts"><a class="btn p" href="#events">Explore Events</a><a class="btn" href="#team">Meet the Team</a></div></div></div></section>
+<section id="home" class="hero"><canvas aria-hidden="true"></canvas><div class="w two fade"><div><h1>Learn. Build.<br>Connect. Grow.</h1><p>Student-led developer community at St. John College of Engineering and Management focused on technology, hands-on learning, real projects, and peer collaboration.</p><div class="acts"><a class="btn p" href="#events">Explore Events</a><a class="btn" href="#team">Meet the Team</a></div></div><figure class="hero-logo"><img src="assets/images/gdg-logo.jpeg" alt="Google Developer Group on Campus SJCEM logo" width="787" height="841"></figure></div></section>
 `);
 
 { // braces keep these names private to this file
