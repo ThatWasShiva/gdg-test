@@ -111,11 +111,12 @@
     align-self: flex-start
 }
 
-/* Opened box: full width, first in its row */
+/* Opened box: full width, placed after the row of closed boxes so the
+   team buttons stay visible above the details for quick switching */
 .box.open {
     flex-basis: 100%;
     max-width: 100%;
-    order: -1
+    order: 1
 }
 
 .team.open {

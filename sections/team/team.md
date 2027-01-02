@@ -14,3 +14,4 @@ Names, leads and members: team.data.js. Layout: team.css. Behaviour: team.js.
 ## Watch out
 Faculty, lead and member names are placeholders. Each tree is laid out for 3 members.
 View-transition animation for opening a card is disabled at 760px and below (it caused overlapping/ghost cards on phones).
+An opened team card sits below the row of closed cards (not above), and on desktop the page only scrolls if the opened card starts low in the viewport, so team buttons stay visible for switching.

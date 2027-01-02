@@ -66,7 +66,18 @@ mount('team', `
         other.querySelector('.top').setAttribute('aria-expanded', show);
         other.querySelector('.body').hidden = !show;
       });
-      if (opening) box.scrollIntoView({ block: 'start' });
+      if (opening) {
+        if (matchMedia('(max-width:760px)').matches) {
+          box.scrollIntoView({ block: 'start' });
+        } else {
+          // Keep the row of team buttons in view: only nudge the page if the
+          // opened details start low in the viewport, instead of jumping the
+          // card to the very top every time another team is clicked.
+          const rect = box.getBoundingClientRect();
+          const target = innerHeight * .55;
+          if (rect.top > target) scrollBy(0, rect.top - target);
+        }
+      }
     };
     // Animate the boxes moving on desktop only. On phones the view-transition
     // snapshots overlap neighbouring cards and ghost while the page scrolls.
