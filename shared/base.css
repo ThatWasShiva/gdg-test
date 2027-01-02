@@ -210,7 +210,7 @@ footer>* {
 
 .js .fade.in {
     opacity: 1;
-    transition-duration: 1.2s
+    transition-duration: 1.0s
 }
 
 /* Phones: one column */
@@ -260,7 +260,7 @@ footer>* {
 /* Speed of the theme crossfade */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation-duration: 1.2s;
+    animation-duration: 1.0s;
 }
 
 /* Wider layout and larger text on big screens */
